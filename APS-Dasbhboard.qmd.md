@@ -16,7 +16,7 @@ quarto render aps-dashboard.qmd
 
 ### Viewing Output
 
-* Outputs an HTML dashboard typically stored in the `docs` directory.
+* Outputs an HTML dashboard as a file named `index.html` at the project root
 * Open this HTML file in a web browser to view visualizations and insights.
 
 ### Development Tips
