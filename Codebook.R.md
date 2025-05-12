@@ -1,6 +1,4 @@
-# Codebook (`codebook.r`)
-
-The `codebook.r` file defines metadata and structured categorizations used in the DETECT RPC APS BL Dashboard project.
+The `codebook.R` file defines metadata and structured categorizations used in the DETECT RPC APS BL Dashboard project.
 
 ## Contents
 
