@@ -144,14 +144,11 @@ If `renv::restore()` fails or you need a clean slate:
 The dashboard is **built and served directly from the `main` branch**.
 
 ### Manual (no CI)
-1. **Configure Quarto** to output to `docs/` (optional, but keeps root tidy). Add to `quarto.yml`:
-   ```yaml
-   project:
-     output-dir: docs
-   ```
+1. **Configure Quarto** to output to `/` (default).
+
 2. Render the site:
    ```bash
-   quarto render
+   quarto render aps-dashboard.qmd
    ```
 3. Commit and push the generated files:
    ```bash
@@ -159,40 +156,7 @@ The dashboard is **built and served directly from the `main` branch**.
    git commit -m "Render site"
    git push origin main
    ```
-4. In **Repository → Settings → Pages**, set **Source** to `main` branch and `/docs` folder (or `/` if you render to root).
-
-### GitHub Actions (not recommended)
-Create `.github/workflows/deploy.yml`:
-```yaml
-name: Deploy Quarto site
-on:
-  push:
-    branches: [main]
-
-permissions:
-  pages: write      # allow deployment
-  id-token: write   # required by deploy-pages
-  contents: read
-
-jobs:
-  build-deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: r-lib/actions/setup-r@v2
-      - name: Restore R packages
-        run: R -q -e "install.packages('renv'); renv::restore()"
-      - uses: quarto-dev/quarto-actions/setup@v2
-      - name: Render site
-        run: quarto render
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - name: Deploy
-        uses: actions/deploy-pages@v4
-```
-Set **Source** to **GitHub Actions** in your Pages settings. Every push to `main` builds the site and publishes it.
+4. In **Repository → Settings → Pages**, set **Source** to `main` branch and `/` since you render to root.
 
 ---
 ## Troubleshooting & FAQ
