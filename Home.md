@@ -49,7 +49,7 @@ Key components:
 > All other R packages (e.g., **duckdb**, **REDCapR**) are installed automatically by `renv::restore()`.
 
 ---
-## Quick Start
+## Quick Start (in Terminal)
 ```bash
 # 1. Clone the repository
 git clone https://github.com/your-org/aps-dashboard.git
@@ -61,6 +61,7 @@ R -q -e "renv::restore()"
 # 3. Store your REDCap API token (one-off, project-local)
 echo "REDCAP_API_TOKEN=<your-token>" >> .Renviron
 
+# To update the dashboard, rerun steps 4 and 5 only.
 # 4. Ingest data (creates assets/data/APS-DATA.duckdb)
 Rscript data_operations.r
 
